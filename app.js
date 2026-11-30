@@ -406,7 +406,7 @@
   async function getWelderBlob(w) {
     if (w.blob) return w.blob;
     if (w.url) {
-      const res = await api(w.url);
+      const res = await fetch(w.url);
       return res.ok ? res.blob() : null;
     }
     return null;
