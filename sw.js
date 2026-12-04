@@ -1,5 +1,5 @@
 
-const cacheName = 'welders-pages-shell-1';
+const cacheName = 'welders-pages-shell-2';
 const shell = ['', 'app.css', 'app.js', 'data.js', 'manifest.webmanifest', 'icon-192.png', 'icon-512.png']
   .map(path => new URL(path, self.registration.scope).pathname);
 

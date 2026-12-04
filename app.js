@@ -59,6 +59,7 @@
       bgTransparentHint: 'Прозрачный фон (клик по подписи — увеличить)',
       bgWhiteHint: 'Белый фон (клик по подписи — увеличить)',
       zoomBtn: '🔍 Увеличить',
+      fitZoom: 'Целиком',
       cropBtn: '✂️ Подрезать',
       copyPng: 'Копировать подпись (PNG)',
       cropTitle: 'Выдели мышкой область подписи (лишние края обрежутся и сохранятся локально)',
@@ -128,6 +129,7 @@
       bgTransparentHint: 'Transparent background (click signature to zoom)',
       bgWhiteHint: 'White background (click signature to zoom)',
       zoomBtn: '🔍 Zoom',
+      fitZoom: 'Fit',
       cropBtn: '✂️ Crop',
       copyPng: 'Copy Signature (PNG)',
       cropTitle: 'Drag mouse to select signature area (edges will be cropped and saved)',
@@ -197,6 +199,7 @@
       bgTransparentHint: 'Şeffaf arka plan (büyütmek için imzaya tıklayın)',
       bgWhiteHint: 'Beyaz arka plan (büyütmek için imzaya tıklayın)',
       zoomBtn: '🔍 Büyüt',
+      fitZoom: 'Sığdır',
       cropBtn: '✂️ Kırp',
       copyPng: 'İmzayı Kopyala (PNG)',
       cropTitle: 'İmza alanını fareyle seçin (fazlalıklar kırpılıp kaydedilecek)',
@@ -453,7 +456,7 @@
           ctx.putImageData(imgData, 0, 0);
         }
 
-        resolve(trimTransparentCanvas(canvas));
+        resolve(removeBg || onlyBlue ? trimTransparentCanvas(canvas) : canvas.toDataURL('image/png'));
       };
       img.onerror = () => { URL.revokeObjectURL(url); resolve(''); };
       img.src = url;
@@ -496,6 +499,9 @@
   const bgThreshold = document.getElementById('bgThreshold');
   const onlyBlueCheck = document.getElementById('onlyBlueCheck');
   const blueStrength = document.getElementById('blueStrength');
+
+  document.getElementById('thresholdWrap').style.opacity = removeBgCheck.checked ? '1' : '0.4';
+  document.getElementById('blueWrap').style.opacity = onlyBlueCheck.checked ? '1' : '0.4';
 
   removeBgCheck.addEventListener('change', () => {
     document.getElementById('thresholdWrap').style.opacity = removeBgCheck.checked ? '1' : '0.4';
@@ -664,16 +670,18 @@
     const srcImg = document.getElementById(imgId);
     if (!srcImg) return;
     currentZoomImgId = imgId;
-    currentZoom = 1.5;
+    currentZoom = 1;
     const title = document.getElementById('zoomTitle');
     title.textContent = titleText;
     title.dataset.signatureTitle = 'true';
     const zImg = document.getElementById('zoomImg');
-    zImg.src = srcImg.src;
     const viewport = document.getElementById('zoomViewport');
     viewport.classList.toggle('solid-white', !removeBgCheck.checked);
-    updateZoomTransform();
     document.getElementById('zoomModal').style.display = 'flex';
+    zImg.alt = titleText;
+    zImg.onload = () => updateZoomLayout(false);
+    zImg.src = srcImg.src;
+    updateZoomLayout(false);
   }
 
   function closeZoomModal() {
@@ -682,18 +690,42 @@
 
   function changeZoom(delta) {
     currentZoom = Math.min(5, Math.max(0.5, +(currentZoom + delta).toFixed(2)));
-    updateZoomTransform();
+    updateZoomLayout(true);
   }
 
   function resetZoom() {
     currentZoom = 1;
-    updateZoomTransform();
+    updateZoomLayout(false);
   }
 
-  function updateZoomTransform() {
-    document.getElementById('zoomImg').style.transform = `scale(${currentZoom})`;
+  function updateZoomLayout(keepFocus) {
+    const viewport = document.getElementById('zoomViewport');
+    const image = document.getElementById('zoomImg');
     document.getElementById('zoomLevelText').textContent = `${Math.round(currentZoom * 100)}%`;
+    if (!viewport.clientWidth || !image.naturalWidth || !image.naturalHeight) return;
+    const stage = viewport.firstElementChild;
+    const style = getComputedStyle(stage);
+    const paddingX = parseFloat(style.paddingLeft) + parseFloat(style.paddingRight);
+    const paddingY = parseFloat(style.paddingTop) + parseFloat(style.paddingBottom);
+    const x = (viewport.scrollLeft + viewport.clientWidth / 2) / viewport.scrollWidth;
+    const y = (viewport.scrollTop + viewport.clientHeight / 2) / viewport.scrollHeight;
+    if (currentZoom <= 1) {
+      // Remove the previous enlarged layout before measuring for a full fit.
+      image.style.width = '0px';
+      image.style.height = '0px';
+    }
+    const fit = Math.min(
+      Math.max(1, viewport.clientWidth - paddingX) / image.naturalWidth,
+      Math.max(1, viewport.clientHeight - paddingY) / image.naturalHeight,
+      1
+    );
+    image.style.width = `${Math.max(1, Math.floor(image.naturalWidth * fit * currentZoom))}px`;
+    image.style.height = `${Math.max(1, Math.floor(image.naturalHeight * fit * currentZoom))}px`;
+    viewport.scrollLeft = keepFocus ? x * viewport.scrollWidth - viewport.clientWidth / 2 : 0;
+    viewport.scrollTop = keepFocus ? y * viewport.scrollHeight - viewport.clientHeight / 2 : 0;
   }
+
+  window.addEventListener('resize', () => updateZoomLayout(true));
 
   document.getElementById('zoomViewport').addEventListener('wheel', (e) => {
     e.preventDefault();
