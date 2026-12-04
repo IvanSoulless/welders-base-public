@@ -665,6 +665,16 @@
 
   let currentZoom = 1;
   let currentZoomImgId = null;
+  let zoomDrag = null;
+
+  function stopZoomDrag() {
+    if (!zoomDrag) return;
+    const { viewport, pointerId } = zoomDrag;
+    zoomDrag = null;
+    viewport.classList.remove('is-dragging');
+    if (viewport.hasPointerCapture(pointerId)) viewport.releasePointerCapture(pointerId);
+  }
+
 
   function openZoomModal(imgId, titleText) {
     const srcImg = document.getElementById(imgId);
@@ -685,6 +695,7 @@
   }
 
   function closeZoomModal() {
+    stopZoomDrag();
     document.getElementById('zoomModal').style.display = 'none';
   }
 
@@ -723,9 +734,47 @@
     image.style.height = `${Math.max(1, Math.floor(image.naturalHeight * fit * currentZoom))}px`;
     viewport.scrollLeft = keepFocus ? x * viewport.scrollWidth - viewport.clientWidth / 2 : 0;
     viewport.scrollTop = keepFocus ? y * viewport.scrollHeight - viewport.clientHeight / 2 : 0;
+    const hasOverflow = viewport.scrollWidth > viewport.clientWidth || viewport.scrollHeight > viewport.clientHeight;
+    viewport.classList.toggle('can-pan', hasOverflow);
+    if (!hasOverflow) stopZoomDrag();
   }
 
   window.addEventListener('resize', () => updateZoomLayout(true));
+
+  const zoomPanViewport = document.getElementById('zoomViewport');
+  zoomPanViewport.addEventListener('pointerdown', (event) => {
+    if (event.pointerType !== 'mouse' || event.button !== 0 || !event.isPrimary
+        || !zoomPanViewport.classList.contains('can-pan')) return;
+    const rect = zoomPanViewport.getBoundingClientRect();
+    // Leave the native scrollbars clickable.
+    if (event.clientX - rect.left >= zoomPanViewport.clientWidth
+        || event.clientY - rect.top >= zoomPanViewport.clientHeight) return;
+    zoomDrag = {
+      viewport: zoomPanViewport,
+      pointerId: event.pointerId,
+      x: event.clientX,
+      y: event.clientY,
+      left: zoomPanViewport.scrollLeft,
+      top: zoomPanViewport.scrollTop
+    };
+    zoomPanViewport.setPointerCapture(event.pointerId);
+    zoomPanViewport.classList.add('is-dragging');
+    event.preventDefault();
+  });
+
+  zoomPanViewport.addEventListener('pointermove', (event) => {
+    if (!zoomDrag || zoomDrag.pointerId !== event.pointerId) return;
+    if (!(event.buttons & 1)) { stopZoomDrag(); return; }
+    zoomPanViewport.scrollLeft = zoomDrag.left + zoomDrag.x - event.clientX;
+    zoomPanViewport.scrollTop = zoomDrag.top + zoomDrag.y - event.clientY;
+  });
+
+  for (const type of ['pointerup', 'pointercancel', 'lostpointercapture']) {
+    zoomPanViewport.addEventListener(type, (event) => {
+      if (zoomDrag?.pointerId === event.pointerId) stopZoomDrag();
+    });
+  }
+  window.addEventListener('blur', stopZoomDrag);
 
   document.getElementById('zoomViewport').addEventListener('wheel', (e) => {
     e.preventDefault();
