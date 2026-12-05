@@ -1,6 +1,10 @@
 
   const I18N = {
     ru: {
+      directory: "Рабочий справочник",
+      lead: "Найди сварщика по клейму или фамилии и скопируй подпись для журнала.",
+      finderLabel: "Поиск по базе",
+      toolsLabel: "Инструменты базы",
       adminSignIn: "Вход администратора",
       uploadFiles: "Добавить PNG",
       localImport: "Импорт: подписи доступны только в этой вкладке.",
@@ -40,7 +44,7 @@
       whiteThreshold: 'Порог белого:',
       onlyBlue: 'Оставить только синие чернила (убрать чёрные рамки)',
       blueStrength: 'Синева:',
-      searchPlaceholder: 'Клеймо или фамилия (можно списком: 9T47, E5L8, Иванов)...',
+      searchPlaceholder: 'Клеймо или фамилия, например 9T47',
       initMem: 'Загрузка базы...',
       emptyDb: 'База пуста. Выбери папку с файлами «Клеймо - ФИО.png»',
       serverLoaded: (n) => `Общая база сайта: ${n} сварщиков`,
@@ -71,6 +75,10 @@
       toastCropped: 'Обрезка сохранена!'
     },
     en: {
+      directory: "WORK DIRECTORY",
+      lead: "Find a welder by stamp or surname and copy their signature for your log.",
+      finderLabel: "Search the directory",
+      toolsLabel: "Directory tools",
       adminSignIn: "Admin sign-in",
       uploadFiles: "Add PNG files",
       localImport: "Imported signatures are available in this tab only.",
@@ -110,7 +118,7 @@
       whiteThreshold: 'White threshold:',
       onlyBlue: 'Keep blue ink only (remove black table borders)',
       blueStrength: 'Blue level:',
-      searchPlaceholder: 'Stamp or full name (batch supported: 9T47, E5L8, Smith)...',
+      searchPlaceholder: 'Stamp or surname, e.g. 9T47',
       initMem: 'Loading database...',
       emptyDb: 'Database is empty. Select a folder with "Stamp - Full Name.png" files',
       serverLoaded: (n) => `Site database loaded: ${n} welders`,
@@ -141,6 +149,10 @@
       toastCropped: 'Crop saved!'
     },
     tr: {
+      directory: "ÇALIŞMA REHBERİ",
+      lead: "Kaynakçıyı damga veya soyadıyla bulun ve imzayı kaydınız için kopyalayın.",
+      finderLabel: "Veritabanında ara",
+      toolsLabel: "Veritabanı araçları",
       adminSignIn: "Yönetici girişi",
       uploadFiles: "PNG dosyaları ekle",
       localImport: "İçe aktarılan imzalar yalnızca bu sekmede kullanılabilir.",

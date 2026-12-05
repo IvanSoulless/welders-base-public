@@ -383,3 +383,96 @@
 #access,#account{padding:1rem} .welder-card{animation:appear .18s ease-out}@keyframes appear{from{opacity:0;transform:translateY(5px)}}@media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
 
 #language{display:flex;justify-content:flex-end;padding:12px 16px 0}
+
+
+/* Directory visual system. Image processing and zoom geometry live above. */
+:root {
+  --bg:#111916; --card:#19231e; --border:#34453b;
+  --accent:#9ce4bd; --accent-hover:#b7f4d0; --text:#edf5ef; --muted:#a9beb0;
+}
+body {display:block; min-height:100vh; padding:0 clamp(12px,4vw,48px) 36px; line-height:1.45; color-scheme:dark;
+  background:radial-gradient(ellipse at 82% 0%, #23332a 0%, #111916 48%);}
+#application, #language {width:min(100%,1120px); margin-inline:auto;}
+#language.masthead {display:flex;align-items:center;justify-content:space-between;gap:12px;padding:15px 0;}
+.wordmark {display:flex;align-items:center;gap:8px;font-size:13px;font-weight:770;letter-spacing:.09em;white-space:nowrap;color:#e3f3e8;}
+.wordmark svg {color:var(--accent);flex:none;}
+.wordmark span {color:var(--muted);}
+.lang-switch {background:#121c16;border-color:var(--border);border-radius:12px;padding:3px;gap:2px;overflow:visible;}
+.lang-btn {min-width:40px;min-height:32px;border-radius:8px;border-color:transparent;padding:4px 7px;background:transparent;}
+.lang-btn.active {color:#192c20;background:var(--accent);border-color:transparent;}
+.lang-btn:hover {background:#33453a;}
+.lang-btn.active:hover {background:var(--accent-hover);color:#14261b;}
+.container {max-width:none;padding:0;width:100%;background:transparent;border:0;border-radius:0;box-shadow:none;}
+.hero {min-height:220px;display:grid;grid-template-columns: minmax(0,1.55fr) minmax(0,1fr);align-items:center;gap:24px;
+  padding:clamp(20px,4.2vw,48px);border:1px solid #405449;border-radius:24px;
+  background:linear-gradient(112deg,#1b2821 18%,#20352b 100%);box-shadow:0 12px 42px #05090730;}
+.eyebrow {color:#a7e7c4;font-size:11px;letter-spacing:.14em;text-transform:uppercase;font-weight:750;margin:0 0 12px;display:flex;align-items:center;gap:8px;}
+.eyebrow>span:first-child {width:7px;height:7px;flex:none;border-radius:100%;background:#a7e7c4;}
+.hero h1 {font-size:clamp(32px,5.1vw,61px);letter-spacing:-.043em;font-weight:770;line-height:1.02;text-wrap:balance;margin:0;color:#f2faf3;}
+.lead {margin:14px 0 0;max-width:39ch;color:#b9ccbe;font-size:clamp(14px,1.55vw,17px);}
+.hero-art {display:grid;place-items:center;min-height:154px;border-radius:16px;border:1px solid #426453;
+  background-color:#16251d;background-image:linear-gradient(#87ba9b18 1px,transparent 1px),linear-gradient(90deg,#87ba9b18 1px,transparent 1px);
+  background-size:18px 18px;overflow:hidden;}
+.hero-art svg {width:100%;max-width:280px;}
+.finder {margin:20px 0 10px;padding:13px 15px 15px;border:1px solid var(--border);border-radius:16px;background:#1a241e;}
+#finder-label {display:block;font-weight:700;font-size:14px;margin-bottom:8px;}
+.search-icon {position:absolute;left:15px;top:50%;transform:translateY(-50%);pointer-events:none;color:#a6d9bc;}
+#searchInput {min-height:54px;padding:12px 14px 12px 47px;background:#111b15;color:var(--text);border-color:#51685a;border-radius:12px;line-height:1.4;}
+#searchInput::placeholder {color:#a6bbae;opacity:1;}
+#searchInput:focus {border-color:var(--accent);box-shadow:0 0 0 3px #a5e9c72a;}
+.suggestions {border-color:#4f6b58;background:#25342a;border-radius:12px;}
+.sug-item {border-color:#384b3e;gap:12px;text-align:right;}
+.sug-item:hover,.sug-item.active {background:#365141;}
+.sug-stamp,.link-action,.zoom-level {color:var(--accent);}
+.utility-panel {border:1px solid var(--border);border-radius:13px;background:#18231c;}
+.utility-panel summary {display:flex;align-items:center;justify-content:space-between;list-style:none;padding:10px 15px;min-height:43px;cursor:pointer;font-size:13px;font-weight:650;}
+.utility-panel summary::-webkit-details-marker {display:none;}
+.utility-indicator {border-right:2px solid #abe3c4;border-bottom:2px solid #abe3c4;width:8px;height:8px;transform:rotate(45deg);margin:0 2px 3px 9px;}
+.utility-panel[open] .utility-indicator {transform:rotate(225deg);margin-bottom:-2px;}
+.utility-body {padding:0 14px 13px;display:grid;gap:12px;}
+#account {padding:0;display:flex;gap:8px;align-items:center;flex-wrap:wrap;}
+#accountStatus {font-size:13px;color:var(--muted);margin:0;}
+#accountStatus:empty {display:none;}
+.upload-btn,.controls-bar {border-color:var(--border);background:#121e17;}
+.upload-btn {border-style:solid;min-height:39px;}
+.upload-btn:hover {background:#2b4234;border-color:#94c9aa;}
+.controls-bar {margin:0;padding:12px;gap:12px;}
+input[type=checkbox],input[type=range] {accent-color:#96ddb4;}
+.status-row {margin:14px 2px 8px;min-height:23px;}
+.results {margin-top:12px;gap:16px;}
+.welder-card {background:#1b2820;border-color:var(--border);border-radius:16px;box-shadow:0 7px 20px #0002;padding:14px;}
+.card-top {align-items:center;}
+.card-top > div:first-child {display:flex;gap:8px;align-items:center;flex-wrap:wrap;min-width:0;}
+.stamp-badge {margin:0;padding:5px 8px;background:#264636;color:#c3f8d8;border-color:#54806a;border-radius:7px;}
+.fio-title {overflow-wrap:anywhere;line-height:1.25;color:#eff8f1;}
+.sig-preview {min-height:48px;display:grid;align-content:center;border-radius:9px;}
+.sig-preview img {max-width:100%;object-fit:contain;}
+.hint {color:#abbfb1;}
+button {background:#26382d;color:#eef8f1;border-color:#456052;border-radius:8px;min-height:34px;padding:6px 10px;}
+button:hover {background:#354a3d;}
+button.primary {background:var(--accent);border-color:var(--accent);color:#14261b;font-weight:720;}
+button.primary:hover {background:var(--accent-hover);color:#14261b;}
+button:focus-visible,summary:focus-visible {outline:2px solid #d2fae1;outline-offset:2px;}
+.modal {background:#1b2820;border-color:#4b6a57;border-radius:17px;}
+.modal-backdrop {background:#070c09dc;}
+.toast {background:#b3f0ce;color:#0f2116;border:1px solid #486553;}
+@media (min-width:940px){.results:has(.welder-card:nth-child(2)){display:grid;grid-template-columns:repeat(2,minmax(0,1fr));align-items:start;}}
+@media (max-width:590px){
+ #language.masthead {padding:10px 0;}
+ .wordmark {gap:5px;font-size:11px;letter-spacing:.04em;}
+ .wordmark svg {width:18px;height:18px;}
+ .lang-btn {min-width:35px;min-height:36px;}
+ .hero {min-height:0;display:block;padding:18px 14px;border-radius:17px;}
+ .hero h1 {font-size:clamp(27px,7vw,39px);}
+ .hero-art {display:none;}
+ .lead {margin-top:9px;}
+ .finder {margin-top:12px;padding:10px;}
+ #searchInput {min-height:47px;}
+ .sug-item {font-size:13px;}
+ .card-top button,.card-bottom button,.zoom-controls button {min-height:42px;}
+ .status-row {margin-top:10px;}
+}
+@media (prefers-reduced-motion:reduce) {*,*::before,*::after{animation:none!important;transition:none!important}}
+
+.finder-head{display:flex;align-items:center;justify-content:space-between;gap:6px 12px;flex-wrap:wrap;margin-bottom:8px}.finder-head #finder-label{margin:0}.export-btn{min-height:32px;color:#c5f6d8}
+@media (max-width:590px){.export-btn{min-height:38px;}}
