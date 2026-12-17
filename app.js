@@ -1,8 +1,7 @@
 
   const I18N = {
     ru: {
-      directory: "Рабочий справочник",
-      lead: "Найди сварщика по клейму или фамилии и скопируй подпись для журнала.",
+      theme: 'Тёмная тема', actions: 'Действия', copy: 'Копировать',
       finderLabel: "Поиск по базе",
       toolsLabel: "Инструменты базы",
       adminSignIn: "Вход администратора",
@@ -39,20 +38,20 @@
       cropLimit: "Обрезанная подпись превышает 1,9 МБ.",
       clipboardError: "Буфер обмена недоступен.",
       title: 'База клейм сварщиков',
-      uploadBtn: '📁 Добавить свою папку',
+      uploadBtn: 'Добавить свою папку',
       removeBg: 'Вырезать белый фон (прозрачный PNG)',
       whiteThreshold: 'Порог белого:',
       onlyBlue: 'Оставить только синие чернила (убрать чёрные рамки)',
       blueStrength: 'Синева:',
-      searchPlaceholder: 'Клеймо или фамилия, например 9T47',
+      searchPlaceholder: 'Поиск по клейму или ФИО',
       initMem: 'Загрузка базы...',
       emptyDb: 'База пуста. Выбери папку с файлами «Клеймо - ФИО.png»',
-      serverLoaded: (n) => `Общая база сайта: ${n} сварщиков`,
+      serverLoaded: (n) => `Записей в базе — ${n}`,
       inMemory: (n, dt) => `Объединённая база в памяти: ${n} сварщиков${dt ? ` (от ${dt})` : ''}`,
       savedToMem: (n) => `Объединено в текущей вкладке: ${n} сварщиков`,
       resetServer: 'Вернуть исходную базу сайта',
       noValidFiles: 'Не найдено ни одного корректного файла',
-      errToggle: (n) => `⚠️ Ошибки в именах (${n})`,
+      errToggle: (n) => `Ошибки в именах (${n})`,
       errBoxTitle: 'Проблемные файлы (проверь имена):',
       errNotImg: (f) => `«${f}» — не картинка (пропущен)`,
       errNoDash: (f) => `«${f}» — нет дефиса между клеймом и ФИО`,
@@ -62,9 +61,9 @@
       fullNameBtn: 'ФИО полностью',
       bgTransparentHint: 'Прозрачный фон (клик по подписи — увеличить)',
       bgWhiteHint: 'Белый фон (клик по подписи — увеличить)',
-      zoomBtn: '🔍 Увеличить',
+      zoomBtn: 'Увеличить',
       fitZoom: 'Целиком',
-      cropBtn: '✂️ Подрезать',
+      cropBtn: 'Подрезать',
       copyPng: 'Копировать подпись (PNG)',
       cropTitle: 'Выдели мышкой область подписи (лишние края обрежутся и сохранятся локально)',
       cancel: 'Отмена',
@@ -75,8 +74,7 @@
       toastCropped: 'Обрезка сохранена!'
     },
     en: {
-      directory: "WORK DIRECTORY",
-      lead: "Find a welder by stamp or surname and copy their signature for your log.",
+      theme: 'Dark theme', actions: 'Actions', copy: 'Copy',
       finderLabel: "Search the directory",
       toolsLabel: "Directory tools",
       adminSignIn: "Admin sign-in",
@@ -113,12 +111,12 @@
       cropLimit: "The cropped signature exceeds 1.9 MB.",
       clipboardError: "Clipboard unavailable.",
       title: 'Welder Stamp Database',
-      uploadBtn: '📁 Add Custom Folder',
+      uploadBtn: 'Add Custom Folder',
       removeBg: 'Remove white background (transparent PNG)',
       whiteThreshold: 'White threshold:',
       onlyBlue: 'Keep blue ink only (remove black table borders)',
       blueStrength: 'Blue level:',
-      searchPlaceholder: 'Stamp or surname, e.g. 9T47',
+      searchPlaceholder: 'Search by stamp or name',
       initMem: 'Loading database...',
       emptyDb: 'Database is empty. Select a folder with "Stamp - Full Name.png" files',
       serverLoaded: (n) => `Site database loaded: ${n} welders`,
@@ -126,7 +124,7 @@
       savedToMem: (n) => `Merged in this tab: ${n} welders`,
       resetServer: 'Restore original site database',
       noValidFiles: 'No valid image files found',
-      errToggle: (n) => `⚠️ Filename errors (${n})`,
+      errToggle: (n) => `Filename errors (${n})`,
       errBoxTitle: 'Problematic files (check filenames):',
       errNotImg: (f) => `"${f}" — not an image (skipped)`,
       errNoDash: (f) => `"${f}" — missing dash between stamp and name`,
@@ -136,9 +134,9 @@
       fullNameBtn: 'Full Name',
       bgTransparentHint: 'Transparent background (click signature to zoom)',
       bgWhiteHint: 'White background (click signature to zoom)',
-      zoomBtn: '🔍 Zoom',
+      zoomBtn: 'Zoom',
       fitZoom: 'Fit',
-      cropBtn: '✂️ Crop',
+      cropBtn: 'Crop',
       copyPng: 'Copy Signature (PNG)',
       cropTitle: 'Drag mouse to select signature area (edges will be cropped and saved)',
       cancel: 'Cancel',
@@ -149,8 +147,7 @@
       toastCropped: 'Crop saved!'
     },
     tr: {
-      directory: "ÇALIŞMA REHBERİ",
-      lead: "Kaynakçıyı damga veya soyadıyla bulun ve imzayı kaydınız için kopyalayın.",
+      theme: 'Koyu tema', actions: 'İşlemler', copy: 'Kopyala',
       finderLabel: "Veritabanında ara",
       toolsLabel: "Veritabanı araçları",
       adminSignIn: "Yönetici girişi",
@@ -187,12 +184,12 @@
       cropLimit: "Kırpılan imza 1,9 MB sınırını aşıyor.",
       clipboardError: "Panoya erişilemiyor.",
       title: 'Kaynakçı Damga Veritabanı',
-      uploadBtn: '📁 Özel Klasör Ekle',
+      uploadBtn: 'Özel Klasör Ekle',
       removeBg: 'Beyaz arka planı kaldır (şeffaf PNG)',
       whiteThreshold: 'Beyaz eşiği:',
       onlyBlue: 'Sadece mavi mürekkebi tut (siyah çizgileri sil)',
       blueStrength: 'Mavi tonu:',
-      searchPlaceholder: 'Damga veya ad soyad (toplu arama: 9T47, E5L8, Yılmaz)...',
+      searchPlaceholder: 'Damga veya ad soyad ara',
       initMem: 'Veritabanı yükleniyor...',
       emptyDb: 'Veritabanı boş. "Damga - Ad Soyad.png" dosyalarını içeren klasörü seçin',
       serverLoaded: (n) => `Site veritabanı yüklendi: ${n} kaynakçı`,
@@ -200,7 +197,7 @@
       savedToMem: (n) => `Bu sekmede birleştirildi: ${n} kaynakçı`,
       resetServer: 'Orijinal site veritabanına dön',
       noValidFiles: 'Geçerli resim dosyası bulunamadı',
-      errToggle: (n) => `⚠️ Dosya adı hataları (${n})`,
+      errToggle: (n) => `Dosya adı hataları (${n})`,
       errBoxTitle: 'Hatalı dosyalar (isimleri kontrol edin):',
       errNotImg: (f) => `"${f}" — resim değil (atlandı)`,
       errNoDash: (f) => `"${f}" — damga ve isim arasında tire (-) yok`,
@@ -210,9 +207,9 @@
       fullNameBtn: 'Tam Adı',
       bgTransparentHint: 'Şeffaf arka plan (büyütmek için imzaya tıklayın)',
       bgWhiteHint: 'Beyaz arka plan (büyütmek için imzaya tıklayın)',
-      zoomBtn: '🔍 Büyüt',
+      zoomBtn: 'Büyüt',
       fitZoom: 'Sığdır',
-      cropBtn: '✂️ Kırp',
+      cropBtn: 'Kırp',
       copyPng: 'İmzayı Kopyala (PNG)',
       cropTitle: 'İmza alanını fareyle seçin (fazlalıklar kırpılıp kaydedilecek)',
       cancel: 'İptal',
@@ -224,7 +221,22 @@
     }
   };
 
-  let currentLang = Object.hasOwn(I18N, localStorage.getItem('welders_lang')) ? localStorage.getItem('welders_lang') : 'ru';
+  const themeButton = document.getElementById('theme');
+  function switchTheme(theme) {
+    applyTheme(theme);
+    themeButton.setAttribute('aria-pressed', theme === 'dark');
+  }
+  switchTheme(document.documentElement.dataset.theme);
+  themeButton.onclick = () => {
+    const next = document.documentElement.dataset.theme === 'dark' ? 'light' : 'dark';
+    switchTheme(next);
+    preference('welders_theme', next);
+  };
+  systemTheme.addEventListener('change', event => {
+    if (!preference('welders_theme')) switchTheme(event.matches ? 'dark' : 'light');
+  });
+
+  let currentLang = Object.hasOwn(I18N, preference('welders_lang')) ? preference('welders_lang') : 'ru';
   let lastStatusState = { type: 'init', count: 0, date: '' };
   let currentErrorsList = [];
 
@@ -235,7 +247,7 @@
     currentLang = lang;
     document.documentElement.lang = lang;
     document.title = I18N[lang].title;
-    localStorage.setItem('welders_lang', lang);
+    preference('welders_lang', lang);
 
     document.querySelectorAll('.lang-btn').forEach(btn => {
       const selected = btn.dataset.lang === lang;
@@ -254,6 +266,12 @@
       if (typeof dict[key] === 'string') el.placeholder = dict[key];
     });
 
+    themeButton.title = dict.theme;
+    themeButton.setAttribute('aria-label', dict.theme);
+    searchInput.setAttribute('aria-label', dict.searchPlaceholder);
+    element('bgThreshold').setAttribute('aria-label', dict.whiteThreshold);
+    element('blueStrength').setAttribute('aria-label', dict.blueStrength);
+    document.querySelector('.modal-header button').setAttribute('aria-label', dict.close);
     accountStatus(accountMessage);
     updateStatusText();
     renderErrors(currentErrorsList);
@@ -303,6 +321,10 @@
       const response = await fetch('./catalog.json', { cache: 'no-cache' });
       if (!response.ok) throw new Error('Catalog unavailable');
       const keys = await response.json();
+      if (JSON.stringify(keys) === JSON.stringify(sharedRecords.map(w => w.key)) && !searchInput.disabled) {
+        if (accountMessage === 'syncError') accountStatus('');
+        return;
+      }
       sharedRecords = keys.map(key => ({
         ...parseSignature(key),
         url: './signatures/' + key.split('/').map(encodeURIComponent).join('/')
@@ -312,6 +334,7 @@
       accountStatus('');
     } catch {
       accountStatus('syncError');
+      if (searchInput.disabled) element('statusText').textContent = translate('syncError');
     } finally {
       syncing = false;
     }
@@ -382,10 +405,8 @@
 
   function enableSearch() {
     const input = document.getElementById('searchInput');
-    const status = document.getElementById('statusText');
     input.disabled = false;
     updateStatusText();
-    status.style.color = '#4ade80';
   }
 
   function renderErrors(errors) {
@@ -428,6 +449,7 @@
   }
 
   async function processSignatureImage(welder, removeBg, threshold, onlyBlue, blueMinDiff) {
+    if (!removeBg && !onlyBlue && welder.url) return welder.url;
     const blob = await getWelderBlob(welder);
     if (!blob) return '';
 
@@ -512,11 +534,11 @@
   const onlyBlueCheck = document.getElementById('onlyBlueCheck');
   const blueStrength = document.getElementById('blueStrength');
 
-  document.getElementById('thresholdWrap').style.opacity = removeBgCheck.checked ? '1' : '0.4';
-  document.getElementById('blueWrap').style.opacity = onlyBlueCheck.checked ? '1' : '0.4';
+  bgThreshold.disabled = !removeBgCheck.checked;
+  blueStrength.disabled = !onlyBlueCheck.checked;
 
   removeBgCheck.addEventListener('change', () => {
-    document.getElementById('thresholdWrap').style.opacity = removeBgCheck.checked ? '1' : '0.4';
+    bgThreshold.disabled = !removeBgCheck.checked;
     handleSearchInput();
   });
   bgThreshold.addEventListener('input', () => {
@@ -524,7 +546,7 @@
     handleSearchInput();
   });
   onlyBlueCheck.addEventListener('change', () => {
-    document.getElementById('blueWrap').style.opacity = onlyBlueCheck.checked ? '1' : '0.4';
+    blueStrength.disabled = !onlyBlueCheck.checked;
     handleSearchInput();
   });
   blueStrength.addEventListener('input', () => {
@@ -542,6 +564,7 @@
 
   searchInput.addEventListener('keydown', (e) => {
     const items = sugBox.querySelectorAll('.sug-item');
+    if (e.key === 'Tab') sugBox.style.display = 'none';
     if (!items.length || sugBox.style.display === 'none') return;
 
     if (e.key === 'ArrowDown') {
@@ -550,12 +573,13 @@
       highlightSuggestion(items);
     } else if (e.key === 'ArrowUp') {
       e.preventDefault();
-      activeSugIndex = (activeSugIndex - 1 + items.length) % items.length;
+      activeSugIndex = (Math.max(activeSugIndex, 0) - 1 + items.length) % items.length;
       highlightSuggestion(items);
     } else if (e.key === 'Enter' && activeSugIndex >= 0) {
       e.preventDefault();
       items[activeSugIndex].click();
     } else if (e.key === 'Escape') {
+      e.preventDefault();
       sugBox.style.display = 'none';
     }
   });
@@ -574,7 +598,7 @@
     const lastToken = tokens[tokens.length - 1].trim().toUpperCase();
     activeSugIndex = -1;
 
-    if (!lastToken) {
+    if (!lastToken || weldersList.some(w => w.stamp === lastToken)) {
       sugBox.style.display = 'none';
       return;
     }
@@ -620,18 +644,14 @@
     const emptyMsg = document.getElementById('emptyMsg');
     const dict = I18N[currentLang];
 
-    if (!raw) {
-      container.innerHTML = '';
-      emptyMsg.style.display = 'none';
-      return;
-    }
-
-    const matchedWelders = findWelders(weldersList, raw);
+    const matchedWelders = raw ? findWelders(weldersList, raw) : weldersList;
+    updateStatusText();
+    if (raw) element('statusText').textContent = matchedWelders.length + ' / ' + weldersList.length;
     displayedRecords = matchedWelders;
 
     if (!matchedWelders.length) {
       container.innerHTML = '';
-      emptyMsg.style.display = 'block';
+      emptyMsg.style.display = raw ? 'block' : 'none';
       return;
     }
 
@@ -641,38 +661,41 @@
     const onlyBlue = onlyBlueCheck.checked;
     const blueMinDiff = parseInt(blueStrength.value, 10);
 
-    const slice = matchedWelders.slice(0, 20);
-    const cardsHtml = await Promise.all(slice.map(async (w, idx) => {
-      const dataUrl = await processSignatureImage(w, removeBg, threshold, onlyBlue, blueMinDiff).catch(() => '');
-      const shortFio = formatShortFio(w.fio);
+    container.innerHTML = matchedWelders.map((w, idx) => {
+      const title = escapeHTML(w.stamp + ' — ' + w.fio);
+      const short = escapeHTML(formatShortFio(w.fio));
+      const fio = escapeHTML(w.fio);
+      const stamp = escapeHTML(w.stamp);
       return `
-        <div class="welder-card">
-          <div class="card-top">
-            <div>
-              <span class="stamp-badge">${escapeHTML(w.stamp)}</span>
-              <span class="fio-title">${escapeHTML(w.fio)}</span>
-            </div>
-            <div class="btn-group">
-              <button data-copy="${escapeHTML(w.fio)}">${dict.fullNameBtn}</button>
-              <button data-copy="${escapeHTML(shortFio)}">${escapeHTML(shortFio)}</button>
-            </div>
+        <div class="record grid">
+          <button class="stamp" data-copy="${stamp}" title="${dict.copy} · ${stamp}">${stamp}</button>
+          <div class="names">
+            <button data-copy="${fio}" title="${dict.copy} · ${dict.fullNameBtn}">${fio}<svg class="icon copy" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 9h11v12H9z M15 6V3H4v12h2"/></svg></button>
+            <button data-copy="${short}" title="${dict.copy} · ${short}">${short}<svg class="icon copy" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 9h11v12H9z M15 6V3H4v12h2"/></svg></button>
           </div>
-          <div class="sig-preview ${removeBg ? '' : 'solid-white'}" data-zoom="img_${idx}" data-title="${escapeHTML(w.stamp + ' — ' + w.fio)}">
-            <img id="img_${idx}" src="${dataUrl}" alt="${escapeHTML(dict.signature)} ${escapeHTML(w.stamp)}">
+          <button class="sig-preview" data-zoom="img_${idx}" data-title="${title}" title="${dict.zoomBtn}">
+            <img id="img_${idx}" alt="${dict.signature} ${stamp}" loading="lazy">
+          </button>
+          <div class="actions">
+            <button data-zoom="img_${idx}" data-title="${title}" title="${dict.zoomBtn}"><svg class="icon expand" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 10V4h6m4 0h6v6m0 4v6h-6m-4 0H4v-6"/></svg></button>
+            <button data-crop="${stamp}" title="${dict.cropBtn}"><svg class="icon crop" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 3v15h15M3 6h15v15"/></svg></button>
+            <button title="${dict.copyPng}" onclick="copyPng('img_${idx}')"><svg class="icon copy" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 9h11v12H9z M15 6V3H4v12h2"/></svg>PNG</button>
           </div>
-          <div class="card-bottom">
-            <span class="hint">${removeBg ? dict.bgTransparentHint : dict.bgWhiteHint}</span>
-            <div class="btn-group">
-              <button data-zoom="img_${idx}" data-title="${escapeHTML(w.stamp + ' — ' + w.fio)}">${dict.zoomBtn}</button>
-              <button data-crop="${escapeHTML(w.stamp)}">${dict.cropBtn}</button>
-              <button class="primary" onclick="copyPng('img_${idx}')">${dict.copyPng}</button>
-            </div>
-          </div>
-        </div>
-      `;
-    }));
+        </div>`;
+    }).join('');
 
-    if (revision === searchRevision) container.innerHTML = cardsHtml.join('');
+    // Обрабатываем по одному файлу, чтобы не держать десятки холстов в памяти.
+    for (const [idx, w] of matchedWelders.entries()) {
+      if (revision !== searchRevision) return;
+      const img = element('img_' + idx);
+      try {
+        const src = await processSignatureImage(w, removeBg, threshold, onlyBlue, blueMinDiff);
+        if (!src) throw new Error('Пустое изображение');
+        img.src = src;
+      } catch (error) {
+        console.warn('Не удалось загрузить подпись', w.key, error);
+      }
+    }
   }
 
   let currentZoom = 1;
@@ -690,7 +713,7 @@
 
   function openZoomModal(imgId, titleText) {
     const srcImg = document.getElementById(imgId);
-    if (!srcImg) return;
+    if (!srcImg?.getAttribute('src')) return;
     currentZoomImgId = imgId;
     currentZoom = 1;
     const title = document.getElementById('zoomTitle');
@@ -699,7 +722,7 @@
     const zImg = document.getElementById('zoomImg');
     const viewport = document.getElementById('zoomViewport');
     viewport.classList.toggle('solid-white', !removeBgCheck.checked);
-    document.getElementById('zoomModal').style.display = 'flex';
+    showDialog('zoomModal');
     zImg.alt = titleText;
     zImg.onload = () => updateZoomLayout(false);
     zImg.src = srcImg.src;
@@ -708,7 +731,7 @@
 
   function closeZoomModal() {
     stopZoomDrag();
-    document.getElementById('zoomModal').style.display = 'none';
+    hideDialog('zoomModal');
   }
 
   function changeZoom(delta) {
@@ -733,7 +756,7 @@
     const x = (viewport.scrollLeft + viewport.clientWidth / 2) / viewport.scrollWidth;
     const y = (viewport.scrollTop + viewport.clientHeight / 2) / viewport.scrollHeight;
     if (currentZoom <= 1) {
-      // Remove the previous enlarged layout before measuring for a full fit.
+      // Сбрасываем размеры перед вписыванием в окно.
       image.style.width = '0px';
       image.style.height = '0px';
     }
@@ -758,7 +781,7 @@
     if (event.pointerType !== 'mouse' || event.button !== 0 || !event.isPrimary
         || !zoomPanViewport.classList.contains('can-pan')) return;
     const rect = zoomPanViewport.getBoundingClientRect();
-    // Leave the native scrollbars clickable.
+    // Оставляем доступ к полосам прокрутки.
     if (event.clientX - rect.left >= zoomPanViewport.clientWidth
         || event.clientY - rect.top >= zoomPanViewport.clientHeight) return;
     zoomDrag = {
@@ -794,7 +817,7 @@
   }, { passive: false });
 
   function copyZoomedPng() {
-    if (currentZoomImgId) copyPng(currentZoomImgId);
+    if (currentZoomImgId) copyPng('zoomImg');
   }
 
   let cropTargetStamp = null;
@@ -818,7 +841,7 @@
       const ctx = canvas.getContext('2d');
       ctx.drawImage(img, 0, 0);
       startX = 0; startY = 0; curX = canvas.width; curY = canvas.height;
-      document.getElementById('cropModal').style.display = 'flex';
+      showDialog('cropModal');
       URL.revokeObjectURL(url);
     };
     img.onerror = () => URL.revokeObjectURL(url);
@@ -826,7 +849,7 @@
   }
 
   function closeCropModal() {
-    document.getElementById('cropModal').style.display = 'none';
+    hideDialog('cropModal');
   }
 
   const cropCanvas = document.getElementById('cropCanvas');
@@ -860,7 +883,7 @@
     const x = Math.min(startX, curX), y = Math.min(startY, curY);
     const w = Math.abs(curX - startX), h = Math.abs(curY - startY);
     ctx.drawImage(cropOrigImg, x, y, w, h, x, y, w, h);
-    ctx.strokeStyle = '#a855f7';
+    ctx.strokeStyle = '#eb651a';
     ctx.lineWidth = 2;
     ctx.strokeRect(x, y, w, h);
   });
@@ -912,11 +935,19 @@
 
   async function copyPng(imgId) {
     const img = document.getElementById(imgId);
-    if (!img?.getAttribute("src")) return;
-    const res = await fetch(img.src);
-    const blob = await res.blob();
-    try { await navigator.clipboard.write([new ClipboardItem({ 'image/png': blob })]); } catch { showToast(translate('clipboardError')); return; }
-    showToast(I18N[currentLang].toastCopiedPng);
+    if (!img?.getAttribute('src')) return showToast(translate('unavailable'));
+    try {
+      // Передаём обещание сразу, пока браузер обрабатывает нажатие пользователя.
+      const png = fetch(img.src).then(response => {
+        if (!response.ok) throw new Error('HTTP ' + response.status);
+        return response.blob();
+      });
+      await navigator.clipboard.write([new ClipboardItem({ 'image/png': png })]);
+      showToast(translate('toastCopiedPng'));
+    } catch (error) {
+      console.warn('Ошибка копирования PNG', img.alt, error);
+      showToast(translate('clipboardError'));
+    }
   }
 
 document.getElementById("resultsContainer").addEventListener("click", event => {
@@ -926,3 +957,43 @@ document.getElementById("resultsContainer").addEventListener("click", event => {
   if (target.dataset.zoom) openZoomModal(target.dataset.zoom, target.dataset.title);
   if (target.dataset.crop) openCropModal(target.dataset.crop);
 });
+
+
+  let previousFocus;
+  function showDialog(id) {
+    previousFocus = document.activeElement;
+    element(id).inert = false;
+    element(id).classList.add('is-open');
+    element(id).querySelector('button').focus();
+  }
+
+  function hideDialog(id) {
+    element(id).inert = true;
+    element(id).classList.remove('is-open');
+    if (previousFocus?.isConnected) previousFocus.focus();
+    else searchInput.focus();
+  }
+
+  document.addEventListener('keydown', event => {
+    if (event.ctrlKey || event.metaKey || event.altKey) return;
+    const zoom = element('zoomModal').classList.contains('is-open');
+    const dialog = zoom ? element('zoomModal') : element('cropModal');
+    if (!dialog.classList.contains('is-open')) {
+      if (event.key === '/' && !event.target.matches('input')) {
+        event.preventDefault();
+        searchInput.focus();
+      }
+      return;
+    }
+    if (event.key === 'Escape') zoom ? closeZoomModal() : closeCropModal();
+    if (zoom && ['+', '=', '-'].includes(event.key)) changeZoom(event.key === '-' ? -0.25 : 0.25);
+    if (zoom && event.key === '0') resetZoom();
+    if (event.key === 'Tab') {
+      const buttons = [...dialog.querySelectorAll('button')];
+      const first = buttons[0], last = buttons.at(-1);
+      if (event.target === (event.shiftKey ? first : last)) {
+        event.preventDefault();
+        (event.shiftKey ? last : first).focus();
+      }
+    }
+  });
